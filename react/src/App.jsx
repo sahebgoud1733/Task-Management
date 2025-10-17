@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Progresstracker from "./Componenets/Progresstracker";
 import Taskform from "./Componenets/Taskform";
 import TaskList from "./Componenets/TaskList";
-
+import "./Style.css";
 export default function App() {
   const [tasks, setTasks] = useState([]);
   useEffect(() => {
@@ -11,13 +11,23 @@ export default function App() {
   const addTask=(task) => {
     setTasks([...tasks,task]);
   }
+  const updateTask = (updatedTask, index) => {
+    const newtask = [...tasks];
+    newtask[index] =updatedTask;
+    setTasks(newtask);
+  }
+  const deleteTask = (index) => {
+    setTasks(tasks.filter((_ ,i) => i != index));
+  }
   return(
    <div>
    <h1>Task Focus</h1>
    <p>Our Friendly TaskManager</p>
-   <Taskform />
-   <TaskList />
-   <Progresstracker />
+   <Taskform addTask={addTask}/>
+   <TaskList tasks={tasks}
+   updateTask ={updateTask} 
+   deleteTask={deleteTask}/>
+   <Progresstracker  tasks={tasks}/>
    <button>Clear all tasks</button>
    </div>
   )
